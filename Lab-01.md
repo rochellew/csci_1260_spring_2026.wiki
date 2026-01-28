@@ -134,7 +134,7 @@ public static List<string> FindLinesContaining(string filePath, string searchTer
 // Test it:
 var results = FindLinesContaining("data/sample.txt", "Line");
 ```
-> Hint: You can use LINQ to help with this or the `Contains` method from the `String` class.
+> Hint: You can use [LINQ](https://learn.microsoft.com/en-us/dotnet/csharp/linq/) to help with this or the `Contains` method from the `String` class.
 
 ## Part 4: Writing Files
 ### 4.1 Simple Logger
@@ -175,7 +175,7 @@ logger.LogError("Something went wrong");
 ### 5.1 Student Class
 Note that the `Student` class shown below uses **properties**. 
 
-You can read more about C#'s properties here. 
+You can read more about C#'s properties [here](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/properties). 
 ```cs
 public class Student {
     public int Id { get; set; }
@@ -316,14 +316,14 @@ Make a **second project** called `Lab_01_Execution` in the **same solution** (`L
 
 ### Part 1: Book Catalog
 
-> Note: Historically, we do PyGame for File I/O, but C# does not have a easy-to-use framework for games, so I had Google Gemini assist with the 'book' topic of this section. 
-
 Using the starter code below, build a complete book catalog system that can:
-* Add books to `List<Book>`
-* List all books in `List<Book>` using `ToString()`
-* Search for books in the `List<Book>`
-* Save / load from JSON (e.g., convert the `List<Book>` to JSON)
-* Export `List<Book>` to CSV using the format in the appropriate `TODO` comment
+* Add books
+* List all books
+* Search for books
+* Save / load from JSON
+* Export to CSV
+
+**Make sure you're reading the `TODO` comments carefully in the code.**
 
 ```cs
 public class Book {
@@ -444,6 +444,10 @@ try {
 ```
 
 # Grading
+> Note: I provided Google's NotebookLM with this `.md` file and had it generate the following rubric (with the 'Execution' part weighted much heavier than the 'Practice' part).
+
+> If there are issues with the rubric, *please* let me know -- the graders and I will be using this as a framework, but will likely not follow it to the letter; this is a lab, after all, and should be used as a good practice tool. **I don't want people fretting over the grade.**
+
 ## Total Points: 100
 
 | Category | Task | Points | Description |
@@ -462,7 +466,8 @@ try {
 | | BookCatalog - Search/Filter | 15 | `SearchByTitle()`, `SearchByAuthor()`, and `FilterByGenre()` all implemented and functional |
 | | BookCatalog - Persistence | 15 | `SaveToFile()` and `LoadFromFile()` properly serialize/deserialize; ID tracking preserved |
 | | BookCatalog - Export | 5 | `ExportToCsv()` creates valid CSV with proper formatting |
-| | Interactive Menu | 10 | Complete menu system handles all 8 options with proper input validation |
+| | Interactive Menu | 5 | Complete menu system handles all 8 options with proper input validation |
+| | UML Class Diagram | 5 | Create a UML class diagram for the `Book` and `BookCatalog` classes showing the correct relationship |
 | | Error Handling | 5 | Try-catch blocks used appropriately; graceful handling of file errors and invalid input |
 | **Total** | | **100** | |
 
@@ -477,4 +482,4 @@ try {
 
 1. Zip your solution and submit to D2L by the specified due date
 2. Include any data files created during testing (JSON, CSV)
-3. Brief readme or comments explaining how to run your program
+3. Include your UML class diagram for the `Book` and `BookCatalog` classes and their relationship
