@@ -184,7 +184,7 @@ public class Student {
     public double Gpa { get; set; }
 
     public override string ToString() {
-        return $"[{Id}] {Name} - {Major} (GPA: {Gpa.F2})";
+        return $"[{Id}] {Name} - {Major} (GPA: {Gpa:F2})";
     }
 }
 ```
