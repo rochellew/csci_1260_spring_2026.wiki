@@ -718,7 +718,7 @@ classDiagram
 - What does the filled diamond (composition) between `Room` and `GamePiece` mean?
 - How many interfaces does `Weapon` implement? List them.
 - Can you instantiate `GamePiece` directly? Why or why not?
-- What's the difference between the arrow from `Weapon` to `GamePiece` vs the arrow from `Weapon` to `ICollectible`?
+- What's the difference between the arrow from `Weapon` to `GamePiece` vs the arrow from `Weapon` to `ICollectable`?
 ---
 
 ## Milestone 6: Putting It All Together
@@ -818,7 +818,7 @@ namespace NotClue
             if (_currentRoom.Contents.Count > 0)
             {
                 GamePiece firstItem = _currentRoom.Contents[0];
-                if (firstItem is IInteractible interactable)
+                if (firstItem is IInteractable interactable)
                 {
                     Console.WriteLine($"\n{currentPlayer.Name} interacts with {firstItem.Name}:");
                     interactable.Interact(currentPlayer);
@@ -942,7 +942,7 @@ Submit a .zip file containing the following to the *Lab 2* drop box on D2L by th
 
 1. **Your entire solution folder** (both projects)
     - Remove the `bin` and `obj` folders from both project directories.
-2. **`Lab2Report.docx`** (or `Lab2Report.pdf`) answering thequestions found in each of the milestones.
+2. **`Lab2Report.docx`** (or `Lab2Report.pdf`) answering the questions found in each of the milestones.
 
 
 > [!Warning]  
