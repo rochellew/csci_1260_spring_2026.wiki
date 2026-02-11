@@ -549,7 +549,7 @@ static void Main(string[] args)
 
     // Demonstrate working with IInteractable
     Console.WriteLine("\n--- Polymorphism with IInteractable ---");
-    List<IInteractible> interactables = new List<IInteractible>();
+    List<IInteractable> interactables = new List<IInteractable>();
     interactables.Add(new Weapon("Lead Pipe", "Melee", 5, 5));
     interactables.Add(new Clue("Witness Statement", "Testimony", 
         "I saw someone in a red coat at 9 PM", 6, 6));
