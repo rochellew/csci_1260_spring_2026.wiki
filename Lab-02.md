@@ -182,7 +182,7 @@ Your **abstract** class must:
 - Implement both `IMovable` and `IDescribable` interfaces
 - Have auto-implemented properties for `Name`, `X`, and `Y`
 - Have a `protected` constructor that takes three parameters:
-  - `name` (`tring`)
+  - `name` (`string`)
   - `startX` (`int`)
   - `startY` (`int`)
   - Set the properties from these parameters
