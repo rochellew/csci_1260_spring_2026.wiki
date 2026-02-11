@@ -591,3 +591,359 @@ Witness Statement: "I saw someone in a red coat at 9 PM"
 - Why can both `Weapon` and `Clue` be stored in `List<IInteractable>`?
 - What's the difference between implementing multiple interfaces vs inheriting from multiple classes?
 
+## Milestone 5: UML Diagrams
+
+### Hints
+
+> [!Note]  
+> **UML Class Diagrams** show the structure of your classes and their relationships. Key symbols:
+> - Hollow arrow (`◁───`): Inheritance (points to parent)
+> - Dashed arrow (`◁ ─ ─`): Interface implementation (points to interface)
+> - Solid line with filled diamond (`◆───`): Composition (strong ownership)
+
+### Tasks
+
+#### **5.1: Interprett the UML diagram**
+
+Based on the following UML, answer the questions for this milestone in your report. 
+
+```mermaid
+classDiagram
+    IMovable >
+        +int X
+        +int Y
+        +Move(deltaX, deltaY)
+        +GetPosition() string
+    }
+    
+    class IDescribable {
+        <>
+        +string Name
+        +GetDescription() string
+    }
+    
+    class ICollectible {
+        <>
+        +bool IsCollected
+        +Collect(player)
+        +Drop()
+    }
+    
+    class IInteractable {
+        <>
+        +Interact(player)
+        +CanInteract() bool
+    }
+    
+    class GamePiece {
+        <>
+        +string Name
+        +int X
+        +int Y
+        +Move(deltaX, deltaY)
+        +GetPosition() string
+        +GetDescription()* string
+    }
+    
+    class Player {
+        +string Name
+        +string Color
+        +int X
+        +int Y
+        +Move(deltaX, deltaY)
+        +GetPosition() string
+        +GetDescription() string
+    }
+    
+    class Weapon {
+        +string Type
+        +bool IsCollected
+        +Player CollectedBy
+        +GetDescription() string
+        +Collect(player)
+        +Drop()
+        +Interact(player)
+        +CanInteract() bool
+    }
+    
+    class Clue {
+        +string Category
+        +string Information
+        +bool IsDiscovered
+        +GetDescription() string
+        +Discover(player)
+        +Interact(player)
+        +CanInteract() bool
+    }
+    
+    class Room {
+        +string Name
+        +List~GamePiece~ Contents
+        +AddPiece(piece)
+        +ListContents()
+        +GetDescription() string
+    }
+    
+    class GameBoard {
+        -List~GamePiece~ _allPieces
+        -List~Room~ _rooms
+        +AddPiece(piece)
+        +AddRoom(room)
+        +MoveAllPieces(deltaX, deltaY)
+        +DisplayAllPieces()
+        +DisplayAllRooms()
+    }
+```
+
+### Milestone Questions
+
+- Which classes implement the `IMovable` interface?
+- What is the relationship between `GamePiece` and `Weapon`?
+- Why is `GamePiece` shown as abstract in the diagram?
+- What does the filled diamond (composition) between `Room` and `GamePiec`e mean?
+- How many interfaces does `Weapon` implement? List them.
+- Can you instantiate `GamePiece` directly? Why or why not?
+- What's the difference between the arrow from `Weapon` to `GamePiece` vs the arrow from `Weapon` to `ICollectible`?
+---
+
+## Milestone 6: Putting It All Together
+
+### Tasks
+
+#### **6.1: Create a complete game scenario**
+
+This code is provided - **you can copy and paste it**.
+
+Create a new file called `MysteryGame.cs` in the **`NotClue`** project:
+
+```csharp
+namespace NotClue
+{
+    public class MysteryGame
+    {
+        private GameBoard _board;
+        private List<Player> _players;
+        private Room _currentRoom;
+        
+        public MysteryGame()
+        {
+            _board = new GameBoard();
+            _players = new List<Player>();
+            SetupGame();
+        }
+        
+        private void SetupGame()
+        {
+            // Create players
+            Player scarlet = new Player("Miss Scarlet", "Red");
+            Player mustard = new Player("Colonel Mustard", "Yellow");
+            _players.Add(scarlet);
+            _players.Add(mustard);
+            
+            // Create rooms
+            Room study = new Room("Study");
+            Room lounge = new Room("Lounge");
+            Room conservatory = new Room("Conservatory");
+            
+            _board.AddRoom(study);
+            _board.AddRoom(lounge);
+            _board.AddRoom(conservatory);
+            
+            // Create weapons
+            Weapon candlestick = new Weapon("Candlestick", "Melee", 1, 1);
+            Weapon dagger = new Weapon("Dagger", "Melee", 5, 5);
+            Weapon revolver = new Weapon("Revolver", "Ranged", 8, 8);
+            
+            study.AddPiece(candlestick);
+            lounge.AddPiece(dagger);
+            conservatory.AddPiece(revolver);
+            
+            _board.AddPiece(candlestick);
+            _board.AddPiece(dagger);
+            _board.AddPiece(revolver);
+            
+            // Create clues
+            Clue footprints = new Clue("Footprints", "Physical", 
+                "Muddy boot prints lead from the conservatory to the study", 2, 2);
+            Clue note = new Clue("Torn Letter", "Document", 
+                "A threatening letter addressed to the victim", 6, 3);
+            Clue bloodstain = new Clue("Bloodstain", "Physical", 
+                "Type AB blood on the lounge carpet", 4, 7);
+            
+            study.AddPiece(footprints);
+            lounge.AddPiece(note);
+            conservatory.AddPiece(bloodstain);
+            
+            _board.AddPiece(footprints);
+            _board.AddPiece(note);
+            _board.AddPiece(bloodstain);
+            
+            _currentRoom = study;
+            
+            Console.WriteLine("Not Clue game setup complete!");
+            Console.WriteLine($"{_players.Count} players ready");
+            Console.WriteLine("The mystery begins...\n");
+        }
+        
+        public void PlayTurn()
+        {
+            Player currentPlayer = _players[0];
+            
+            Console.WriteLine($"=== {currentPlayer.Name}'s Turn ===");
+            Console.WriteLine($"Current location: {_currentRoom.Name}");
+            _currentRoom.ListContents();
+            
+            Console.WriteLine("\nWhat would you like to do?");
+            Console.WriteLine("1. Interact with item");
+            Console.WriteLine("2. Move to another room");
+            Console.WriteLine("3. View all clues collected");
+            Console.WriteLine("4. End turn");
+            
+            // For demonstration, automatically interact with first item
+            if (_currentRoom.Contents.Count > 0)
+            {
+                GamePiece firstItem = _currentRoom.Contents[0];
+                if (firstItem is IInteractable interactable)
+                {
+                    Console.WriteLine($"\n{currentPlayer.Name} interacts with {firstItem.Name}:");
+                    interactable.Interact(currentPlayer);
+                }
+            }
+        }
+        
+        public void DisplayGameState()
+        {
+            Console.WriteLine("\n=== GAME STATE ===");
+            _board.DisplayAllPieces();
+            Console.WriteLine();
+            _board.DisplayAllRooms();
+        }
+    }
+}
+```
+
+#### **6.2: Run a complete game**
+
+Update `Main()` in `NotClueGame/Program.cs`:
+
+> [!Note]
+>
+> Comment out (**DO NOT DELETE**) any pre-existing code in `Main`.
+
+```csharp
+static void Main(string[] args)
+{
+    Console.WriteLine("=== MILESTONE 6: Complete Game ===\n");
+
+    MysteryGame game = new MysteryGame();
+    game.DisplayGameState();
+
+    Console.WriteLine("\n--- Playing Turns ---");
+    game.PlayTurn();
+
+    Console.WriteLine("\n--- Final Game State ---");
+    game.DisplayGameState();
+
+    Console.WriteLine("\n=== LAB COMPLETE ===");
+}
+```
+
+### Expected Output
+```
+=== MILESTONE 6: Complete Game ===
+
+Candlestick added to Study
+Dagger added to Lounge
+Revolver added to Conservatory
+Footprints added to Study
+Torn Letter added to Lounge
+Bloodstain added to Conservatory
+Not Clue game setup complete!
+2 players ready
+The mystery begins...
+
+=== GAME STATE ===
+
+=== All Game Pieces ===
+Candlestick (Melee) - Available at (1, 1)
+Dagger (Melee) - Available at (5, 5)
+Revolver (Ranged) - Available at (8, 8)
+Clue: Footprints (Physical) - Not yet discovered at (2, 2)
+Clue: Torn Letter (Document) - Not yet discovered at (6, 3)
+Clue: Bloodstain (Physical) - Not yet discovered at (4, 7)
+
+=== All Rooms ===
+Study - Contains 2 items
+Lounge - Contains 2 items
+Conservatory - Contains 2 items
+
+--- Playing Turns ---
+=== Miss Scarlet's Turn ===
+Current location: Study
+
+=== Study Contents ===
+  - Candlestick (Melee) - Available at (1, 1)
+  - Clue: Footprints (Physical) - Not yet discovered at (2, 2)
+
+What would you like to do?
+1. Interact with item
+2. Move to another room
+3. View all clues collected
+4. End turn
+
+Miss Scarlet interacts with Candlestick:
+Miss Scarlet collected Candlestick
+
+--- Final Game State ---
+
+=== GAME STATE ===
+
+=== All Game Pieces ===
+Candlestick (Melee) - Collected by Miss Scarlet
+Dagger (Melee) - Available at (5, 5)
+Revolver (Ranged) - Available at (8, 8)
+Clue: Footprints (Physical) - Not yet discovered at (2, 2)
+Clue: Torn Letter (Document) - Not yet discovered at (6, 3)
+Clue: Bloodstain (Physical) - Not yet discovered at (4, 7)
+
+=== All Rooms ===
+Study - Contains 2 items
+Lounge - Contains 2 items
+Conservatory - Contains 2 items
+
+=== LAB COMPLETE ===
+```
+
+### Milestone Questions
+- How does polymorphism make the game extensible?
+- What would you need to change to add a new type of game piece?
+- Why is interface-based design beneficial for this game?
+
+---
+
+## Submission Requirements
+
+Submit a .zip file containing the following to the *Lab 2* drop box on D2L by the specified due date.
+
+1. **Your entire solution folder** (both projects)
+    - Remove the `bin` and `obj` folders from both project directories.
+2. **`Lab2Report.docx`** (or `Lab2Report.pdf`) answering thequestions found in each of the milestones.
+
+
+> [!Warning]  
+> Do NOT include `bin/` or `obj/` folders. Delete them before zipping.
+
+---
+
+## Grading Rubric
+
+| Category | Points | Description |
+|----------|--------|-------------|
+| **Milestone 1** | 10 | Interfaces and `Player` class implemented correctly |
+| **Milestone 2** | 15 | Inheritance with `GamePiece`, `Weapon`, and `Clue` |
+| **Milestone 3** | 15 | Polymorphism demonstrated with `GameBoard` and `Room` |
+| **Milestone 4** | 15 | Multiple interface implementation working |
+| **Milestone 5** | 15 | UML diagram questions answered |
+| **Milestone 6** | 20 | Complete game runs without errors |
+| **Report** | 10 | Thoughtful answers demonstrating understanding |
+| **Total** | 100 | |
