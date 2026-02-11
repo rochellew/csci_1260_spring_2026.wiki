@@ -156,3 +156,142 @@ Colonel Mustard (Color: Yellow) at position (2, 1)
 - What are the two interfaces that `Player` implements?
 - What would happen if `Player` didn't implement all the interface members?
 - Why use auto-implemented properties instead of fields?
+
+## Milestone 2: Inheritance with Abstract Classes (20 minutes)
+
+### Hints
+
+> [!Note]  
+> **Inheritance** allows a class to inherit members from a parent class. The child class gets all public and protected members from the parent. Use the `:` symbol to indicate inheritance: `class Child : Parent`.
+
+> [!Warning]  
+> C# only supports **single inheritance** - a class can only inherit from one parent class. However, a class can implement multiple interfaces.
+
+> [!Note] 
+> **Abstract classes** cannot be instantiated directly. They can contain abstract methods (no implementation) that must be overridden by child classes, as well as concrete methods (with implementation) that children inherit.
+
+### Tasks
+
+All files go in the **NotClue** class library project.
+
+#### **2.1: Create the `GamePiece` abstract base class**
+
+Create a new file called `GamePiece.cs`.
+
+Your **abstract** class must:
+- Implement both `IMovable` and `IDescribable` interfaces
+- Have auto-implemented properties for `Name`, `X`, and `Y`
+- Have a `protected` constructor that takes three parameters:
+  - `name` (`tring`)
+  - `startX` (`int`)
+  - `startY` (`int`)
+  - Set the properties from these parameters
+- Implement `Move` (concrete method):
+  - Add `deltaX` to `X`
+  - Add `deltaY` to `Y`
+- Implement `GetPosition` (concrete method):
+  - Return string in format: "({X}, {Y})"
+- Declare `GetDescription` as an **abstract** method
+  - **Must** be overridden by child classes
+
+#### **2.2: Create the `Weapon` class**
+
+Create a new file called `Weapon.cs`.
+
+Your class must:
+- Inherit from `GamePiece`
+- Have an auto-implemented property `Type` of type `string`
+- Have an auto-implemented property `IsCollected` of type `bool`
+- Have a constructor with four parameters:
+  - `name` (`string`)
+  - `type` (`string`)
+  - `startX` (`int`)
+  - `startY` (`int`)
+  - Call the base constructor with `name`, `startX`, `startY`
+  - Set `Type` from the parameter
+  - Initialize `IsCollected` to `false`
+- Override `GetDescription`:
+  - If `IsCollected` is true, return: "{Name} ({Type}) - Collected at {GetPosition()}"
+  - If `IsCollected` is false, return: "{Name} ({Type}) - Available at {GetPosition()}"
+- Add a method `Collect` that returns `void`:
+  - Set `IsCollected` to `true`
+  - Print: "{Name} has been collected!"
+
+#### **2.3: Create the `Clue` class**
+
+Create a new file called `Clue.cs`.
+
+Your class must:
+- Inherit from `GamePiece`
+- Have auto-implemented properties:
+  - `Category` (`string`)
+  - `Information` (`string`)`
+  - `IsDiscovered` (`bool`)
+- Have a constructor with five parameters:
+  - `name` (`string`)
+  - `category` (`string`)
+  - `information` (`string`)
+  - `startX` (`int`)
+  - `startY` (`int`)
+  - Call `base` constructor appropriately
+  - Set `Category` and `Information` from parameters
+  - Initialize `IsDiscovered` to `false`
+- Override `GetDescription`:
+  - If `IsDiscovered` is true, return: "Clue: {Name} ({Category}) - \"{Information}\" at {GetPosition()}"
+  - If `IsDiscovered` is false, return: "Clue: {Name} ({Category}) - Not yet discovered at {GetPosition()}"
+- Add a method `Discover` that returns `void`:
+  - Set `IsDiscovered` to `true`
+  - Print a blank line
+  - Print: "Clue discovered: {Information}"
+
+#### **2.4: Test your inheritance**
+
+Update `Main()` in `NotClueGame/Program.cs`:
+
+> [!Note]
+>
+> You can  add this code after the existing code in `Main`. Either comment out what is there already, or just leave it in. 
+
+```csharp
+static void Main(string[] args)
+{
+    Console.WriteLine("=== MILESTONE 2: Testing Inheritance ===\n");
+
+    Weapon candlestick = new Weapon("Candlestick", "Melee", 5, 5);
+    Weapon revolver = new Weapon("Revolver", "Ranged", 8, 2);
+
+    Clue footprint = new Clue("Muddy Footprint", "Physical", 
+        "Size 11 boot print heading toward library", 3, 7);
+    Clue note = new Clue("Torn Note", "Document", 
+        "\"Meet me in the conservatory at midnight\"", 6, 4);
+
+    Console.WriteLine(candlestick.GetDescription());
+    candlestick.Collect();
+    Console.WriteLine(candlestick.GetDescription());
+
+    Console.WriteLine();
+
+    Console.WriteLine(footprint.GetDescription());
+    footprint.Discover();
+    Console.WriteLine(footprint.GetDescription());
+}
+```
+
+### Expected Output
+```
+=== MILESTONE 2: Testing Inheritance ===
+
+Candlestick (Melee) - Available at (5, 5)
+Candlestick has been collected!
+Candlestick (Melee) - Collected at (5, 5)
+
+Clue: Muddy Footprint (Physical) - Not yet discovered at (3, 7)
+
+Clue discovered: Size 11 boot print heading toward library
+Clue: Muddy Footprint (Physical) - "Size 11 boot print heading toward library" at (3, 7)
+```
+
+### Milestone Questions
+- Why is `GamePiece` marked as `abstract`?
+- What is the purpose of the `base()` constructor call?
+- Can you create an instance of `GamePiece` directly?
