@@ -715,7 +715,7 @@ classDiagram
 - Which classes implement the `IMovable` interface?
 - What is the relationship between `GamePiece` and `Weapon`?
 - Why is `GamePiece` shown as abstract in the diagram?
-- What does the filled diamond (composition) between `Room` and `GamePiec`e mean?
+- What does the filled diamond (composition) between `Room` and `GamePiece` mean?
 - How many interfaces does `Weapon` implement? List them.
 - Can you instantiate `GamePiece` directly? Why or why not?
 - What's the difference between the arrow from `Weapon` to `GamePiece` vs the arrow from `Weapon` to `ICollectible`?
