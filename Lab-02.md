@@ -609,89 +609,104 @@ Based on the following UML, answer the questions for this milestone in your repo
 
 ```mermaid
 classDiagram
-    IMovable >
-        +int X
-        +int Y
-        +Move(deltaX, deltaY)
+    IMovable <|.. GamePiece
+    IDescribable <|.. GamePiece
+    IDescribable <|.. Room
+    IDescribable <|.. Player
+    IMovable <|.. Player
+    GamePiece <|-- Weapon
+    GamePiece <|-- Clue
+    ICollectible <|.. Weapon
+    IInteractable <|.. Weapon
+    IInteractable <|.. Clue
+    Room *-- GamePiece
+    GameBoard *-- GamePiece
+    GameBoard *-- Room
+    
+    class IMovable {
+        <<interface>>
+        +X int
+        +Y int
+        +Move(deltaX int, deltaY int) void
         +GetPosition() string
     }
     
     class IDescribable {
-        <>
-        +string Name
+        <<interface>>
+        +Name string
         +GetDescription() string
     }
     
     class ICollectible {
-        <>
-        +bool IsCollected
-        +Collect(player)
-        +Drop()
+        <<interface>>
+        +IsCollected bool
+        +Collect(player Player) void
+        +Drop() void
     }
     
     class IInteractable {
-        <>
-        +Interact(player)
+        <<interface>>
+        +Interact(player Player) void
         +CanInteract() bool
     }
     
     class GamePiece {
-        <>
-        +string Name
-        +int X
-        +int Y
-        +Move(deltaX, deltaY)
+        <<abstract>>
+        +Name string
+        +X int
+        +Y int
+        +Move(deltaX int, deltaY int) void
         +GetPosition() string
         +GetDescription()* string
     }
     
     class Player {
-        +string Name
-        +string Color
-        +int X
-        +int Y
-        +Move(deltaX, deltaY)
+        +Name string
+        +Color string
+        +X int
+        +Y int
+        +Move(deltaX int, deltaY int) void
         +GetPosition() string
         +GetDescription() string
     }
     
     class Weapon {
-        +string Type
-        +bool IsCollected
-        +Player CollectedBy
+        +Type string
+        +IsCollected bool
+        +CollectedBy Player
         +GetDescription() string
-        +Collect(player)
-        +Drop()
-        +Interact(player)
+        +Collect(player Player) void
+        +Drop() void
+        +Interact(player Player) void
         +CanInteract() bool
     }
     
     class Clue {
-        +string Category
-        +string Information
-        +bool IsDiscovered
+        +Category string
+        +Information string
+        +IsDiscovered bool
         +GetDescription() string
-        +Discover(player)
-        +Interact(player)
+        +Discover(player Player) void
+        +Interact(player Player) void
         +CanInteract() bool
     }
     
     class Room {
-        +string Name
-        +List~GamePiece~ Contents
-        +AddPiece(piece)
-        +ListContents()
+        +Name string
+        +Contents List~GamePiece~
+        +AddPiece(piece GamePiece) void
+        +ListContents() void
         +GetDescription() string
     }
     
     class GameBoard {
-        -List~GamePiece~ _allPieces
-        -List~Room~ _rooms
-        +AddPiece(piece)
-        +AddRoom(room)
-        +MoveAllPieces(deltaX, deltaY)
-        +DisplayAllPieces()
-        +DisplayAllRooms()
+        -_allPieces List~GamePiece~
+        -_rooms List~Room~
+        +AddPiece(piece GamePiece) void
+        +AddRoom(room Room) void
+        +MoveAllPieces(deltaX int, deltaY int) void
+        +DisplayAllPieces() void
+        +DisplayAllRooms() void
     }
 ```
 
