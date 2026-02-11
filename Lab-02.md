@@ -442,3 +442,152 @@ Letter added to Ballroom
 - Why can `GameBoard` store both `Weapon` and `Clue` in the same list?
 - What allows `MoveAllPieces()` to work on different types?
 - How does polymorphism make the code more flexible?
+
+## Milestone 4: Multiple Interfaces
+
+### Hints
+
+> [!Note] 
+> A class can implement multiple interfaces but can only inherit from one base class. This allows you to combine different contracts (interfaces) to create flexible designs.
+
+### Tasks
+
+#### **4.1: Create additional interfaces**
+
+Create `ICollectible.cs` in the `NotClue` project.
+
+Your interface must have:
+- A `bool` property `IsCollected` with `get` and `set`
+- A method `Collect` that takes a `Player` parameter and returns `void`
+- A method `Drop` that takes no parameters and returns `void`
+
+Create `IInteractable.cs` in the `NotClue` project.
+
+Your interface must have:
+- A method `Interact` that takes a `Player` parameter and returns `void`
+- A method `CanInteract` that takes no parameters and returns a `bool`
+
+#### **4.2: Update the `Weapon` class**
+
+Modify your existing `Weapon.cs` to also implement `ICollectible` and `IInteractable`.
+
+Add these members:
+- Add an auto-implemented property `CollectedBy` of type `Player` (can be null)
+- Update your constructor to also set `CollectedBy` to `null`
+- Modify your existing `GetDescription()` method:
+  - If `IsCollected` is true AND `CollectedBy` is not null, return: "{Name} ({Type}) - Collected by {CollectedBy.Name}"
+  - Otherwise return: "{Name} ({Type}) - Available at {GetPosition()}"
+- Implement `Collect(Player player)`:
+  - If NOT `IsCollected`:
+    - Set `IsCollected` to true
+    - Set `CollectedBy` to the player parameter
+    - Print: "{player.Name} collected {Name}"
+  - If `IsCollected`:
+    - Print: "{Name} is already collected by {CollectedBy.Name}"
+- Implement `Drop()`:
+  - If `IsCollected`:
+    - Print: "{CollectedBy.Name} dropped {Name}"
+    - Set `IsCollected` to false
+    - Set `CollectedBy` to null
+- Implement `Interact(Player player)`:
+  - If `CanInteract()` returns true:
+    - Call `Collect(player)`
+  - Otherwise:
+    - Print: "{player.Name} tries to interact with {Name} but it's already taken"
+- Implement `CanInteract()`:
+  - Return the opposite of `IsCollected` (return true if NOT collected)
+
+#### **4.3: Update the `Clue` class**
+
+Modify your existing `Clue.cs` to also implement `IInteractable`.
+
+Add these members:
+- Implement `Interact(Player player)`:
+  - If `CanInteract()` returns true:
+    - Call `Discover(player)` (you'll create this)
+  - Otherwise:
+    - Print: "{player.Name} examines {Name} again: \"{Information}\""
+- Implement `CanInteract()`:
+  - Return the opposite of `IsDiscovered`
+- Add a new method `Discover(Player player)` that returns void:
+  - Set `IsDiscovered` to true
+  - Print a blank line
+  - Print: "{player.Name} discovered a clue!"
+  - Print: "{Name}: \"{Information}\""
+
+#### **4.4: Test multiple interfaces**
+
+Update `Main()` in `NotClueGame/Program.cs`:
+
+> [!Note]
+>
+> You can  add this code after the existing code in `Main`. Either comment out what is there already, or just leave it in. 
+
+```csharp
+static void Main(string[] args)
+{
+    Console.WriteLine("=== MILESTONE 4: Testing Multiple Interfaces ===");
+
+    Player plum = new Player("Professor Plum", "Purple");
+    Player green = new Player("Mr. Green", "Green");
+
+    Weapon wrench = new Weapon("Wrench", "Tool", 0, 0);
+    Clue fingerprint = new Clue("Fingerprint", "Physical", 
+        "Clear thumbprint on doorknob", 1, 1);
+
+    Console.WriteLine("\n--- Interacting with items ---");
+    wrench.Interact(plum);
+    fingerprint.Interact(plum);
+
+    Console.WriteLine("\n--- Trying to interact again ---");
+    wrench.Interact(green);
+    fingerprint.Interact(green);
+
+    Console.WriteLine("\n--- Dropping and picking up ---");
+    wrench.Drop();
+    wrench.Interact(green);
+
+    // Demonstrate working with IInteractable
+    Console.WriteLine("\n--- Polymorphism with IInteractable ---");
+    List interactables = new List();
+    interactables.Add(new Weapon("Lead Pipe", "Melee", 5, 5));
+    interactables.Add(new Clue("Witness Statement", "Testimony", 
+        "I saw someone in a red coat at 9 PM", 6, 6));
+
+    foreach (IInteractable item in interactables)
+    {
+        item.Interact(plum);
+    }
+}
+```
+
+### Expected Output
+```
+=== MILESTONE 4: Testing Multiple Interfaces ===
+
+--- Interacting with items ---
+Professor Plum collected Wrench
+
+Professor Plum discovered a clue!
+Fingerprint: "Clear thumbprint on doorknob"
+
+--- Trying to interact again ---
+Professor Plum tries to interact with Wrench but it's already taken
+Mr. Green examines Fingerprint again: "Clear thumbprint on doorknob"
+
+--- Dropping and picking up ---
+Professor Plum dropped Wrench
+Mr. Green collected Wrench
+
+--- Polymorphism with IInteractable ---
+Professor Plum collected Lead Pipe
+
+Professor Plum discovered a clue!
+Witness Statement: "I saw someone in a red coat at 9 PM"
+```
+
+### Milestone Questions
+- What interfaces does `Weapon` implement?
+- Why can both `Weapon` and `Clue` be stored in `List<IInteractable>`?
+- What's the difference between implementing multiple interfaces vs inheriting from multiple classes?
+
