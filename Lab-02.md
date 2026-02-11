@@ -250,7 +250,7 @@ Update `Main()` in `NotClueGame/Program.cs`:
 
 > [!Note]
 >
-> You can  add this code after the existing code in `Main`. Either comment out what is there already, or just leave it in. 
+> Comment out (**DO NOT DELETE**) any pre-existing code in `Main`.
 
 ```csharp
 static void Main(string[] args)
@@ -361,7 +361,7 @@ Update `Main()` in `NotClueGame/Program.cs`:
 
 > [!Note]
 >
-> You can  add this code after the existing code in `Main`. Either comment out what is there already, or just leave it in. 
+> Comment out (**DO NOT DELETE**) any pre-existing code in `Main`.
 
 ```csharp
 static void Main(string[] args)
@@ -521,7 +521,7 @@ Update `Main()` in `NotClueGame/Program.cs`:
 
 > [!Note]
 >
-> You can  add this code after the existing code in `Main`. Either comment out what is there already, or just leave it in. 
+> Comment out (**DO NOT DELETE**) any pre-existing code in `Main`.
 
 ```csharp
 static void Main(string[] args)
