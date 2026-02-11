@@ -295,3 +295,150 @@ Clue: Muddy Footprint (Physical) - "Size 11 boot print heading toward library" a
 - Why is `GamePiece` marked as `abstract`?
 - What is the purpose of the `base()` constructor call?
 - Can you create an instance of `GamePiece` directly?
+
+## Milestone 3: Polymorphism
+
+### Hints
+
+> [!Note]  
+> **Polymorphism** allows objects of different types to be treated through a common interface or base class. This enables you to write code that works with the interface/base type and automatically works with all implementations/derived types.
+
+### Tasks
+
+#### **3.1: Create the `Room` class**
+
+Create a new file called `Room.cs` in the NotClue project.
+
+Your class must:
+- Implement `IDescribable` interface
+- Have auto-implemented property `Name` (`string`)
+- Have an auto-implemented property `Contents` of type `List<GamePiece>`
+- Have a constructor that takes one parameter: `name` (`string`)
+  - Set `Name` from parameter
+  - Initialize `Contents` to a new empty `List<GamePiece>()`
+- Have a method `AddPiece` that takes one parameter: `piece` (`GamePiece`) and returns `void`
+  - Add the piece to `Contents`
+  - Print: "{piece.Name} added to {Name}"
+- Have a method `ListContents` that takes no parameters and returns `void`
+  - Print a blank line
+  - Print: "=== {Name} Contents ==="
+  - If `Contents.Count` is 0, print "Empty"
+  - Otherwise, loop through `Contents` and print each piece's description with "  - " prefix
+- Implement `GetDescription`:
+  - Return: "{Name} - Contains {Contents.Count} items"
+
+#### **3.2: Create the `GameBoard` class**
+
+Create a new file called `GameBoard.cs` in the NotClue project.
+
+Your class must:
+- Have a private field `_allPieces` of type `List<GamePiece>`
+- Have a private field `_rooms` of type `List<Room>`
+- Have a constructor that takes no parameters
+  - Initialize both lists to new empty lists
+- Have a method `AddPiece` that takes a `GamePiece` parameter and returns `void`
+  - Add it to `_allPieces`
+- Have a method `AddRoom` that takes a `Room` parameter and returns `void`
+  - Add it to `_rooms`
+- Have a method `MoveAllPieces` that takes two int parameters (`deltaX`, `deltaY`) and returns `void`
+  - Print a blank line
+  - Print: "Moving all pieces by ({deltaX}, {deltaY})..."
+  - Loop through `_allPieces` and for each piece:
+    - Call `Move(deltaX, deltaY)` on the piece
+    - Print: "  {piece.Name} now at {piece.GetPosition()}"
+- Have a method `DisplayAllPieces` that takes no parameters and returns `void`
+  - Print a blank line
+  - Print: "=== All Game Pieces ==="
+  - Loop through `_allPieces` and print each piece's description
+- Have a method `DisplayAllRooms` that takes no parameters and returns `void`
+  - Print a blank line
+  - Print: "=== All Rooms ==="
+  - Loop through `_rooms` and print each room's description
+
+#### **3.3: Test polymorphism**
+
+Update `Main()` in `NotClueGame/Program.cs`:
+
+> [!Note]
+>
+> You can  add this code after the existing code in `Main`. Either comment out what is there already, or just leave it in. 
+
+```csharp
+static void Main(string[] args)
+{
+    Console.WriteLine("=== MILESTONE 3: Testing Polymorphism ===");
+
+    GameBoard board = new GameBoard();
+
+    // Add different types - all are `GamePiece`s
+    Weapon knife = new Weapon("Knife", "Melee", 1, 1);
+    Weapon rope = new Weapon("Rope", "Tool", 2, 2);
+    Clue bloodstain = new Clue("Bloodstain", "Physical", 
+        "Type O-negative blood on carpet", 3, 3);
+    Clue letter = new Clue("Letter", "Document", 
+        "Threatening letter from unknown sender", 4, 4);
+
+    board.AddPiece(knife);
+    board.AddPiece(rope);
+    board.AddPiece(bloodstain);
+    board.AddPiece(letter);
+
+    // Polymorphism in action!
+    board.DisplayAllPieces();
+    board.MoveAllPieces(1, 1);
+    board.DisplayAllPieces();
+
+    // Create rooms
+    Room library = new Room("Library");
+    Room ballroom = new Room("Ballroom");
+
+    library.AddPiece(knife);
+    library.AddPiece(bloodstain);
+    ballroom.AddPiece(rope);
+    ballroom.AddPiece(letter);
+
+    library.ListContents();
+    ballroom.ListContents();
+}
+```
+
+### Expected Output
+```
+=== MILESTONE 3: Testing Polymorphism ===
+
+=== All Game Pieces ===
+Knife (Melee) - Available at (1, 1)
+Rope (Tool) - Available at (2, 2)
+Clue: Bloodstain (Physical) - Not yet discovered at (3, 3)
+Clue: Letter (Document) - Not yet discovered at (4, 4)
+
+Moving all pieces by (1, 1)...
+  Knife now at (2, 2)
+  Rope now at (3, 3)
+  Bloodstain now at (4, 4)
+  Letter now at (5, 5)
+
+=== All Game Pieces ===
+Knife (Melee) - Available at (2, 2)
+Rope (Tool) - Available at (3, 3)
+Clue: Bloodstain (Physical) - Not yet discovered at (4, 4)
+Clue: Letter (Document) - Not yet discovered at (5, 5)
+
+Knife added to Library
+Bloodstain added to Library
+Rope added to Ballroom
+Letter added to Ballroom
+
+=== Library Contents ===
+  - Knife (Melee) - Available at (2, 2)
+  - Clue: Bloodstain (Physical) - Not yet discovered at (4, 4)
+
+=== Ballroom Contents ===
+  - Rope (Tool) - Available at (3, 3)
+  - Clue: Letter (Document) - Not yet discovered at (5, 5)
+```
+
+### Milestone Questions
+- Why can `GameBoard` store both `Weapon` and `Clue` in the same list?
+- What allows `MoveAllPieces()` to work on different types?
+- How does polymorphism make the code more flexible?
