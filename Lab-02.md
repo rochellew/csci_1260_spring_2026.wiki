@@ -549,7 +549,7 @@ static void Main(string[] args)
 
     // Demonstrate working with IInteractable
     Console.WriteLine("\n--- Polymorphism with IInteractable ---");
-    List interactables = new List();
+    List<IInteractible> interactables = new List<IInteractible>();
     interactables.Add(new Weapon("Lead Pipe", "Melee", 5, 5));
     interactables.Add(new Clue("Witness Statement", "Testimony", 
         "I saw someone in a red coat at 9 PM", 6, 6));
@@ -818,7 +818,7 @@ namespace NotClue
             if (_currentRoom.Contents.Count > 0)
             {
                 GamePiece firstItem = _currentRoom.Contents[0];
-                if (firstItem is IInteractable interactable)
+                if (firstItem is IInteractible interactable)
                 {
                     Console.WriteLine($"\n{currentPlayer.Name} interacts with {firstItem.Name}:");
                     interactable.Interact(currentPlayer);
