@@ -77,8 +77,6 @@ Follow this template in your report for each of the five SOLID principles.
 > To mark abstract classes or methods, remember to *italicize* their name. 
 > To mark interfaces, use the `<<interface>>` stereotype above the interface's name. 
 
-### 2.1 Draw UML Diagrams from dexcriptions
-
 For the threee scenarios below, create a UML class diagram showing **all classes**, **their members**, and **relationships**. 
 
 > [!Note]
@@ -90,7 +88,7 @@ For the threee scenarios below, create a UML class diagram showing **all classes
 > [!Warning]
 > Do not use Mermaid to create these diagrams for your report. I want you to get some exposure to creating them "manually". 
 
-#### Scenario A: Online Shopping System
+### 2.1: Online Shopping System
 Create a UML diagram for an online shopping system with the following requirements. 
 
 **Classes**:
@@ -113,7 +111,7 @@ The relationships between these classes are described below.
 - `ShoppingCart` contains multiple `Product`s (aggregation - products exist independently of the cart)
 - `Order` is created from a `Customer` (association)
 
-#### Scenario B: University Course System
+### 2.2: University Course System
 Create a UML diagram for a university course enrollment system:
 **Classes**:
 - `Person` (abstract class)
@@ -140,7 +138,7 @@ The relationships between these classes are described below.
 > [!Note]
 > Make sure to show Person as abstract and INotifiable as an interface.
 
-#### Scenario C: Gaming System (Design Your Own)
+### 2.3: Gaming System (Design Your Own)
 You are designing classes for a role-playing game. Create a UML diagram based on the following description.
 
 **Requirements**:
