@@ -113,6 +113,7 @@ The relationships between these classes are described below.
 
 ### 2.2: University Course System
 Create a UML diagram for a university course enrollment system:
+
 **Classes**:
 - `Person` (abstract class)
     - **Properties**: Id (int), Name (string), Email (string)
