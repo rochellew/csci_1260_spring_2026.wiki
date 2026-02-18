@@ -137,7 +137,7 @@ The relationships between these classes are described below.
 - `Course` has one `Instructor` (association)
 
 > [!Note]
-> Make sure to show Person as abstract and INotifiable as an interface.
+> Make sure to show `Person` as abstract and `INotifiable` as an interface.
 
 ### 2.3: Gaming System (Design Your Own)
 You are designing classes for a role-playing game. Create a UML diagram based on the following description.
