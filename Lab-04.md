@@ -534,7 +534,7 @@ Here are some hints if you  get stuck.
 - Use `TryGetValue()` for safe lookups with Dictionaries
 - You can chain LLINQ methods together (e.g., `.Where().Select().OrderBy().ToList()`
 - TEST FREQUENTLY -- run your program after completing each method
-    - Again, I'd recommend starting with the `LINQDemo` method to get rid of those errors, or at the very least, comment out the lines until you get there.
+    - Again, I'd recommend starting with the `LinqDemo` method to get rid of those errors, or at the very least, comment out the lines until you get there.
 
 ## Grading Rubric
 The following rubric wil be used to assess this lab.
