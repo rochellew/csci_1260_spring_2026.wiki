@@ -1,7 +1,7 @@
 # Sorting Algorithm Visualization
 
 ## What You'll be Doing
-This lab will require that you work in groups (see my news post o nD2l for the groups) to create a **visual representation** of a sorting algorithm. You'll then present your visualization to another group and observe their algorithm in action. 
+This lab will require that you work in groups (see my news post on D2l for the groups) to create a **visual representation** of a sorting algorithm. You'll then present your visualization to another group and observe their algorithm in action. 
 
 > [!Note]
 > Don't do a deck of cards like we did in class -- try to be creative and have fun!
