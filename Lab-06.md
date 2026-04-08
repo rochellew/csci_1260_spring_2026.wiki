@@ -10,7 +10,7 @@ Tutorials can use any GUI/UI toolkit in Python or C#. Some examples to get you s
 - **C#:** [.NET MAUI](https://learn.microsoft.com/en-us/dotnet/maui/?view=net-maui-10.0&WT.mc_id=dotnet-35129-website), [Windows Forms](https://learn.microsoft.com/en-us/dotnet/desktop/winforms/), [WPF](https://learn.microsoft.com/en-us/dotnet/desktop/wpf/), [Avalonia](https://docs.avaloniaui.net/docs/welcome?utm_source=avaloniaui&utm_medium=referral&utm_content=nav)
 
 > [!Note]
-> Note that the links below are **NOT** tutorial links, but links to the UI toolkit documentation.
+> Note that the links above are **NOT** tutorial links, but links to the UI toolkit documentation.
 
 The tutorial should be completable during class time, though you are wlcome to take on a longer one if you want to work on it outside of class.
 
