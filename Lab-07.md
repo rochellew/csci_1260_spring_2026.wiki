@@ -92,6 +92,6 @@ The `InvalidFriendshipHeartsException` class is already defined at the bottom of
 
 Submit the file `last_first_lab_7.zip` file to the Lab 7 dropbox on D2L by the specified due date. Ensure that your submission meets the following criteria.
 
-* **Delete the both `/bin/` AND `/debug/`** directories from the Dotnet project directory when you are ready to submit
+* **Delete the both `/bin/` AND `/obj/`** directories from the Dotnet project directory when you are ready to submit
     * Note that these directories are generated each time you run the Dotnet project -- delete them when you're done working on the lab
 * Compress both the Dotnet project directory (`/C# Exceptions/`) AND the python directory (`/python_errors/`) to a `.zip` file named `last_first_lab_7.zip` where `last` and `first` are your last and first name, respectively 
