@@ -1,11 +1,12 @@
 # Lab 7: Exception Handling
 
 > [!IMPORTANT] 
-> ### Exception Handling
+> **Exception Handling**
+>
 > Exception handling is an **intentional, deliberate process** not a safety net for hiding bugs.
 > A well-placed `try/except` (or `try/catch`) answers a specific question: *"I know this particular operation can fail for a known reason; here is how I want to respond."* 
 >
-> Wrapping large blocks of code in a broad exception handler to silence errors is a code smell. It obscures real bugs, makes debugging harder, and gives users (and future you) no useful feedback about what actually went wrong.
+> Wrapping large blocks of code in a broad exception handler to silence errors is a code smell. It obscures real bugs, makes debugging harder, and gives users (and other developers...and future you) no useful feedback about what actually went wrong.
 > Before you add a handler, ask yourself:
 > - **What specific exception can this line raise?**
 > - **Why is that a recoverable situation, not a bug?**
@@ -22,7 +23,7 @@ Both programs read a JSON file of characters and their friendship heart counts, 
 A **test copy** of the JSON file is provided in each project (`stardew_valley_friendship_test.json`). **Always make your test edits to the test copy**, not the original.
 
 > [!NOTE]
-> Download the `.zip` file containing both the Python directory and the Dotnet Console Application directory from D2L to get started.
+> Download `exception_handling.zip`, a file containing both the Python directory and the Dotnet Console Application directory, from D2L to get started.
 
 ## Important: Read Every TODO
 
@@ -83,3 +84,14 @@ The `InvalidFriendshipHeartsException` class is already defined at the bottom of
 - Specific `catch`/`except` clauses must appear **before** the broad fallback — the runtime matches the first clause that fits.
 - In C#, `KeyNotFoundException` is thrown by `GetProperty()` when a JSON key is missing. `InvalidOperationException` is thrown by `GetInt32()` when the value is not an integer.
 - In Python, `type(e).__name__` and in C# `e.GetType().Name` both print the exception class name — useful for identifying unfamiliar exceptions before you know what to catch.
+
+## Submission
+> [!WARNING]
+> Failure to follow these submission instructions will result in a severe grade reduction. 
+> PLEASE READ.
+
+Submit the file `last_first_lab_7.zip` file to the Lab 7 dropbox on D2L by the specified due date. Ensure that your submission meets the following criteria.
+
+* **Delete the both `/bin/` AND `/debug/`** directories from the Dotnet project directory when you are ready to submit
+    * Note that these directories are generated each time you run the Dotnet project -- delete them when you're done working on the lab
+* Compress both the Dotnet project directory (`/C# Exceptions/`) AND the python directory (`/python_errors/`) to a `.zip` file named `last_first_lab_7.zip` where `last` and `first` are your last and first name, respectively 
