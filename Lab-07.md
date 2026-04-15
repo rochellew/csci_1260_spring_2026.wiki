@@ -1,4 +1,4 @@
-# Lab 7: Exception
+# Lab 7: Exception Handling
 
 > [!IMPORTANT] 
 > ### Exception Handling
